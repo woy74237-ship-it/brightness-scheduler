@@ -10,6 +10,7 @@ partial class MakeIcon
 {
     static partial void RunPromo(string[] args, ref bool handled)
     {
+        if (args.Length >= 2 && args[0] == "--store") { handled = true; MakeStoreImages(args); return; }
         if (args.Length < 4 || (args[0] != "--cover" && args[0] != "--ogp")) return;
         handled = true;
         int w = int.Parse(args[2]), h = int.Parse(args[3]);
@@ -22,6 +23,37 @@ partial class MakeIcon
                 if (args[0] == "--ogp") DrawOgpCard(g, w, h, args.Length > 4 ? args[4] : "輝度スケジューラ", args.Length > 5 ? args[5] : "時刻で、画面の明るさが自動で変わる。");
             }
             bmp.Save(args[1], ImageFormat.Png);
+        }
+    }
+
+    /// --store <ロゴの出力先> [<登録情報用画像の出力先>]
+    /// Microsoft Store 版（MSIX）のロゴと、Store 登録情報用の画像（1:1 のボックス アート・300px のタイル アイコン）
+    static void MakeStoreImages(string[] args)
+    {
+        System.IO.Directory.CreateDirectory(args[1]);
+        foreach (var pair in new[] { Tuple.Create("Square44x44Logo.png", 44), Tuple.Create("Square150x150Logo.png", 150), Tuple.Create("StoreLogo.png", 50) })
+            using (var bmp = Draw(pair.Item2)) bmp.Save(System.IO.Path.Combine(args[1], pair.Item1), ImageFormat.Png);
+        using (var wide = new Bitmap(310, 150, PixelFormat.Format32bppArgb))
+        using (var icon = Draw(120))
+        using (var g = Graphics.FromImage(wide))
+        {
+            g.Clear(Color.Transparent);
+            g.DrawImage(icon, (310 - 120) / 2, (150 - 120) / 2, 120, 120);
+            wide.Save(System.IO.Path.Combine(args[1], "Wide310x150Logo.png"), ImageFormat.Png);
+        }
+        if (args.Length < 3) return;
+        System.IO.Directory.CreateDirectory(args[2]);
+        using (var bmp = Draw(300)) bmp.Save(System.IO.Path.Combine(args[2], "tile-300.png"), ImageFormat.Png);
+        using (var bmp = new Bitmap(1080, 1080, PixelFormat.Format32bppArgb))
+        using (var icon = Draw(640))
+        {
+            using (var g = Graphics.FromImage(bmp))
+            {
+                DrawDimmingSky(g, 1080, 1080);
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(icon, (1080 - 640) / 2, (1080 - 640) / 2, 640, 640);
+            }
+            bmp.Save(System.IO.Path.Combine(args[2], "boxart-1080.png"), ImageFormat.Png);
         }
     }
 

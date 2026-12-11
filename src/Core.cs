@@ -334,6 +334,7 @@ namespace BrightnessScheduler
 
         public static bool IsEnabled()
         {
+            if (PackageInfo.IsPackaged) return PackagedStartup.IsRegistered();
             using (var k = Registry.CurrentUser.OpenSubKey(RunKey))
                 return k != null && k.GetValue(ValueName) != null;
         }
@@ -343,6 +344,7 @@ namespace BrightnessScheduler
 
         public static bool IsAutostartLaunch(string[] args)
         {
+            if (PackageInfo.IsPackaged) return PackagedStartup.IsStartupLaunch();
             return args != null && args.Any(a => string.Equals(a, AutostartArg, StringComparison.OrdinalIgnoreCase));
         }
 
@@ -350,6 +352,7 @@ namespace BrightnessScheduler
         /// Windows の「スタートアップ アプリ」に記録された「オフ」も消して、確実に有効にする
         public static void SetEnabled(bool enabled, bool clearWindowsBlock = false)
         {
+            if (PackageInfo.IsPackaged) { PackagedStartup.SetEnabled(enabled); return; }
             using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
             {
                 if (enabled) k.SetValue(ValueName, "\"" + Application.ExecutablePath + "\" " + AutostartArg);
@@ -364,6 +367,7 @@ namespace BrightnessScheduler
         /// 自動起動は登録されているが、Windows の設定でオフにされているか（先頭バイトの最下位ビットが 1 ならオフ）
         public static bool IsBlockedByWindows()
         {
+            if (PackageInfo.IsPackaged) return PackagedStartup.IsBlockedByWindows();
             try
             {
                 using (var k = Registry.CurrentUser.OpenSubKey(ApprovedKey))
@@ -414,6 +418,7 @@ namespace BrightnessScheduler
         /// 登録先の exe が移動・削除されて存在しなければ、今動いている exe に登録し直す
         public static bool RepairIfBroken()
         {
+            if (PackageInfo.IsPackaged) return false; // Store 版は exe の場所が変わらない
             string path = RegisteredPath();
             if (path == null) return false;
             bool exists = false;

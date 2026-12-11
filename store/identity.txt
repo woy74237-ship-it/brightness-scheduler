@@ -1,0 +1,4 @@
+# Partner Center の「製品 ID」の値（秘密の情報ではない）
+IdentityName = Walt-Owen.9115BD30F975
+Publisher = CN=3123E30E-D132-49FC-96EA-61BD54C44820
+PublisherDisplayName = Walt-Owen
