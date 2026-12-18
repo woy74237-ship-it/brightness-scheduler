@@ -114,6 +114,9 @@
   .btn-primary:hover { background: #eef0ff; }
   .btn-ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); }
   .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+  .store-badge { display: inline-flex; align-items: center; transition: transform .15s ease; }
+  .store-badge:hover { transform: translateY(-1px); }
+  .store-badge img { display: block; width: 190px; height: 52px; }
   .meta { margin-top: 14px; font-size: 14px; color: rgba(255, 255, 255, .88); }
   .meta span { white-space: nowrap; }
 
@@ -223,13 +226,15 @@
       <h1 id="title">時刻で、画面の明るさが<br>自動で変わる。</h1>
       <p class="lead">昼はしっかり明るく、夜は目にやさしく。時間を指定したスケジュールで、ディスプレイの輝度（明るさ）を自動で変える無料のアプリです。</p>
       <div class="cta">
-        <a class="btn btn-primary" data-download href="https://github.com/woy74237-ship-it/brightness-scheduler/releases/latest">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
-          無料ダウンロード
+        <a class="store-badge" href="https://apps.microsoft.com/detail/9NRVWT2WBQ3Q?mode=direct">
+          <img src="https://get.microsoft.com/images/ja%20dark.svg" width="190" height="52" alt="Microsoft Store から入手">
         </a>
-        <a class="btn btn-ghost" href="#howto">使い方を見る</a>
+        <a class="btn btn-ghost" data-download href="https://github.com/woy74237-ship-it/brightness-scheduler/releases/latest">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+          ZIP 版をダウンロード
+        </a>
       </div>
-      <p class="meta"><span data-version>最新版</span> ・ <span>Windows 10 / 11</span> ・ <span>インストール不要</span></p>
+      <p class="meta"><span data-version>最新版</span> ・ <span>Windows 10 / 11</span> ・ <span>無料</span> ・ <span>ZIP 版はインストール不要</span></p>
     </div>
   </section>
 
@@ -341,8 +346,8 @@
       <div style="max-width: 680px; margin: 0 auto;">
         <ol class="steps">
           <li>
-            <h3>ダウンロードして起動</h3>
-            <p>ZIP を右クリック →「すべて展開」し、<code>BrightnessScheduler.exe</code> をダブルクリックします。</p>
+            <h3>入手して起動</h3>
+            <p>Microsoft Store から入手して、スタート メニューの「輝度スケジューラ」から起動します。ZIP 版の場合は、ZIP を右クリック →「すべて展開」し、<code>BrightnessScheduler.exe</code> をダブルクリックします。</p>
           </li>
           <li>
             <h3>時刻と明るさを登録</h3>
@@ -363,7 +368,7 @@
       <div class="faq">
         <details>
           <summary>「Windows によって PC が保護されました」と表示されます</summary>
-          <p>個人が作った、まだ利用者の少ないアプリに表示される確認画面です。ウイルスが見つかったという意味ではありません。「詳細情報」を押してから「実行」を押すと起動できます。ソースコードは GitHub で公開しています。</p>
+          <p>ZIP 版で表示されることがあります（Microsoft Store 版では表示されません）。個人が作った、まだ利用者の少ないアプリに表示される確認画面です。ウイルスが見つかったという意味ではありません。「詳細情報」を押してから「実行」を押すと起動できます。ソースコードは GitHub で公開しています。</p>
         </details>
         <details>
           <summary>ディスプレイの輝度を、スケジュール（時間指定）で自動で変えられますか？</summary>
@@ -406,6 +411,10 @@
           <p>Windows 11 では、新しいアプリのアイコンは最初、タスクバー右側の「^」の中に隠れています。タスクバーを右クリック →「タスクバーの設定」→「その他のシステム トレイ アイコン」で「輝度スケジューラ」をオンにすると、常に表示されます。</p>
         </details>
         <details>
+          <summary>Microsoft Store 版と ZIP 版の違いは？</summary>
+          <p>機能は同じです。Microsoft Store 版は、初回の確認画面が出ず、新しいバージョンが自動で届きます。ZIP 版は、インストールせずに好きなフォルダーに置いて使えます。迷ったら Microsoft Store 版がおすすめです。ZIP 版から乗り換えるときは、ZIP 版の「Windows の起動時に開始」をオフにしてから終了してください（登録した時刻や補正は、そのまま引き継がれます）。</p>
+        </details>
+        <details>
           <summary>料金はかかりますか？</summary>
           <p>無料です。広告もありません。MIT ライセンスで公開しているオープンソースのソフトです。インターネットへの通信も行いません。</p>
         </details>
@@ -415,7 +424,7 @@
         </details>
         <details>
           <summary>やめるとき（アンインストール）は？</summary>
-          <p>設定画面で「Windows の起動時に開始」をオフにしてアプリを終了し、フォルダーを削除するだけです。設定も消す場合は <code>%APPDATA%\BrightnessScheduler</code> を削除してください。モニターの明るさと、HDR のモニターの「SDR コンテンツの明るさ」は、最後に設定した値のまま残ります。</p>
+          <p>Microsoft Store 版は、スタート メニューの「輝度スケジューラ」を右クリック →「アンインストール」で削除できます。ZIP 版は、設定画面で「Windows の起動時に開始」をオフにしてアプリを終了し、フォルダーを削除するだけです。設定も消す場合は <code>%APPDATA%\BrightnessScheduler</code> を削除してください。モニターの明るさと、HDR のモニターの「SDR コンテンツの明るさ」は、最後に設定した値のまま残ります。</p>
         </details>
       </div>
     </div>

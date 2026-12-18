@@ -11,6 +11,14 @@
 
 ## ダウンロード
 
+### Microsoft Store 版（おすすめ）
+
+<a href="https://apps.microsoft.com/detail/9NRVWT2WBQ3Q?mode=direct"><img src="https://get.microsoft.com/images/ja%20dark.svg" width="200" alt="Microsoft Store から入手"></a>
+
+初回の確認画面が出ず、新しいバージョンも自動で届きます。
+
+### ZIP 版
+
 **[最新版をダウンロード（GitHub Releases）](https://github.com/woy74237-ship-it/brightness-scheduler/releases/latest)**
 
 `BrightnessScheduler-v〇.〇.〇.zip` を展開して `BrightnessScheduler.exe` を起動するだけで使えます（インストール不要・Windows 10 / 11 対応）。
